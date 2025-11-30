@@ -1,0 +1,598 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core backgrounds */
+  --background: #0D0112;        /* Near-black with subtle purple (RGB 13 1 18) */
+  --surface: #141416;
+  --surface-raised: #1c1c1f;
+  --surface-glass: rgba(20, 20, 22, 0.85);
+
+  /* Primary Gradient - Cyber Blue to Neon Cyan */
+  --gradient-primary: linear-gradient(135deg, #5CFBF7 0%, #3b82f6 100%);
+  --gradient-hover: linear-gradient(135deg, #4ED5D2 0%, #2563eb 100%);
+
+  /* Accent Gradients */
+  --gradient-win: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --gradient-loss: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  --gradient-special: linear-gradient(135deg, #8b5cf6 0%, #FE2C55 100%);
+
+  /* Neon Accents - Cyberpunk Energy */
+  --neon-cyan: #5CFBF7;
+  --neon-blue: #3b82f6;
+  --neon-lime: #B7FF5A;
+  --neon-lime-bright: #A5FF2F;
+  --neon-pink: #FE2C55;
+  --neon-purple: #8b5cf6;
+  --red-bright: #FF3F3F;
+
+  /* Purple Background Theme */
+  --surface-purple: #1a0f1e;        /* Deep purple-black (26, 15, 30) */
+  --surface-purple-light: #2a1a35;  /* Lighter purple (42, 26, 53) */
+  --surface-purple-card: #221428;   /* Card purple (34, 20, 40) */
+
+  /* Binary Outcomes - Clear Visual Language */
+  --yes-primary: #10b981;
+  --yes-hover: #059669;
+  --yes-glow: rgba(16, 185, 129, 0.3);
+
+  --no-primary: #ef4444;
+  --no-hover: #dc2626;
+  --no-glow: rgba(239, 68, 68, 0.3);
+
+  /* Text Hierarchy - Maximum Clarity */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-inverse: #0a0a0b;
+
+  /* Shadow & Glow Colors (for box-shadow, drop-shadow, text-shadow) */
+  --shadow-neon-cyan: 37 244 238;      /* #25F4EE - Primary brand glow */
+  --shadow-neon-purple: 139 92 246;    /* #8b5cf6 - Purple accent glow */
+  --shadow-neon-lime: 165 255 47;      /* #A5FF2F - YES button glow */
+  --shadow-red-bright: 255 63 63;      /* #FF3F3F - NO button glow */
+  --shadow-white: 255 255 255;         /* White glow for locks/highlights */
+  --shadow-black: 0 0 0;               /* Black for text shadows */
+
+  /* Borders & Dividers */
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(92, 251, 247, 0.5);  /* Cyan glow with #5CFBF7 */
+
+  /* Spacing scale (4px base unit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Component spacing */
+  --card-padding: var(--space-4);
+  --button-padding-x: var(--space-6);
+  --button-padding-y: var(--space-3);
+  --modal-padding: var(--space-6);
+
+  /* Touch targets (minimum 48px) */
+  --touch-target-min: 48px;
+  --button-height: 52px;
+  --nav-item-size: 56px;
+
+  /* Layout heights */
+  --navbar-height: 60px;
+  --header-height: 60px;
+
+  /* Action Footer System */
+  --footer-action-height: 68px; /* 52px button + 16px padding */
+  --nav-total-height: calc(var(--nav-item-size) + env(safe-area-inset-bottom));
+  --content-bottom-safe: calc(var(--footer-action-height) + var(--nav-total-height) + 1rem);
+
+  /* Z-Index Scale - Semantic naming */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-tooltip: 600;
+
+  /* Safe Area Insets - iOS notch/home indicator */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+
+  /* Animation durations */
+  --duration-micro: 150ms;
+  --duration-page: 300ms;
+
+  /* Font stack */
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono-stack: var(--font-mono), 'JetBrains Mono', monospace;
+
+  /* Font scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+}
+
+@layer base {
+  * {
+    @apply border-border-default;
+  }
+
+  html {
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-body;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    /* Safe-area handled at component level (BottomNav) */
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Remove default button styles */
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Disable text selection on interactive elements */
+  button,
+  a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Keyboard-aware scroll margin for form inputs */
+  input,
+  textarea,
+  select {
+    scroll-margin-bottom: var(--content-bottom-safe);
+  }
+}
+
+@layer utilities {
+  /* Text gradient utility */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Text glow utility */
+  .text-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  /* Hide scrollbar but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: var(--surface-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Touch target minimum */
+  .touch-target {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+  }
+
+  /* Scroll padding utility for pages with ActionFooter */
+  .pb-action-safe {
+    padding-bottom: var(--content-bottom-safe);
+  }
+
+  /* iOS momentum scrolling */
+  .-webkit-overflow-scrolling-touch {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Safe area utilities */
+  .pb-safe {
+    padding-bottom: max(var(--safe-area-bottom), 1rem);
+  }
+
+  .pt-safe {
+    padding-top: max(var(--safe-area-top), 1rem);
+  }
+
+  /* Viewport height with fallback for better browser support */
+  .h-viewport {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+@layer components {
+  /* Gradient Primary Button */
+  .btn-gradient {
+    @apply relative overflow-hidden rounded-2xl font-bold px-6 py-3;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+    @apply text-white shadow-lg transition-all duration-200;
+  }
+
+  .btn-gradient:hover {
+    @apply scale-105 shadow-xl;
+  }
+
+  /* Glass Morphism Button */
+  .btn-glass {
+    @apply rounded-2xl font-medium px-6 py-3;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    @apply border border-white/10 text-white;
+    @apply hover:bg-white/10 transition-all duration-200;
+  }
+
+  /* Neon Glow Button */
+  .btn-neon {
+    @apply rounded-2xl font-bold px-6 py-3;
+    @apply border-2 border-neon-cyan text-neon-cyan;
+    @apply hover:bg-neon-cyan hover:text-black;
+    box-shadow: 0 0 20px rgba(92, 251, 247, 0.3);  /* Cyan glow with #5CFBF7 */
+    @apply transition-all duration-200;
+  }
+
+  /* Hot/Trending Badge */
+  .badge-hot {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full;
+    @apply bg-gradient-to-r from-orange-500 to-red-500;
+    @apply text-white text-xs font-bold;
+    animation: pulse 2s infinite;
+  }
+
+  /* Achievement Badge */
+  .badge-achievement {
+    @apply relative inline-flex items-center gap-1 px-3 py-1 rounded-full;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    @apply text-white text-xs font-bold;
+    @apply shadow-lg shadow-purple-500/25;
+  }
+
+  /* Percentile Badge */
+  .badge-percentile {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full;
+    @apply bg-gradient-to-r from-neon-cyan/20 to-neon-blue/20;
+    @apply border border-neon-cyan/30 text-neon-cyan;
+    @apply text-xs font-medium;
+  }
+
+
+  /* Card Styles */
+  .card {
+    @apply bg-surface rounded-2xl border border-border-default;
+  }
+
+  .card-raised {
+    @apply bg-surface-raised rounded-2xl border border-border-hover;
+  }
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    var(--surface) 0%,
+    var(--surface-raised) 50%,
+    var(--surface) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* ============================================
+   PHASE 8: ACCESSIBILITY & POLISH ENHANCEMENTS
+   ============================================ */
+
+/* Focus Indicators - WCAG 2.1 AA Compliant */
+*:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+/* Skip Links for Keyboard Navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--neon-cyan);
+  color: var(--background);
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 100;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 8px;
+  left: 8px;
+}
+
+/* Motion Reduction Support - Respects prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-shimmer {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-default: rgba(255, 255, 255, 0.3);
+    --border-hover: rgba(255, 255, 255, 0.5);
+  }
+
+  *:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Button Press Animations */
+button:active,
+[role="button"]:active {
+  transform: scale(0.98);
+  transition: transform 50ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  [role="button"] {
+    transition: transform 150ms ease-out;
+  }
+
+  button:hover,
+  [role="button"]:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* Loading States */
+.loading-spinner {
+  border: 2px solid var(--surface-raised);
+  border-top-color: var(--neon-cyan);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+    border-top-color: var(--neon-cyan);
+    opacity: 0.7;
+  }
+}
+
+/* ARIA Live Region Styling */
+[aria-live] {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+[aria-live="polite"]:not(:empty),
+[aria-live="assertive"]:not(:empty) {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+/* Keyboard Navigation Hints */
+.keyboard-hint {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keyboard-hint {
+    display: inline;
+  }
+}
+
+/* Improved Touch Targets for Mobile */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  [role="button"] {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Enhanced Contrast for Text */
+.text-enhanced-contrast {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Progress Indicators - Disabled: using custom positioning in components
+[role="progressbar"] {
+  position: relative;
+}
+
+[role="progressbar"]::after {
+  content: attr(aria-valuenow) '%';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+*/
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Reduced Transparency in High Contrast */
+@media (prefers-contrast: high) {
+  .backdrop-blur-sm,
+  .backdrop-blur-md {
+    backdrop-filter: none;
+    background-color: var(--surface);
+  }
+}
+
+/* ============================================
+   VIEW TRANSITIONS API - HORIZONTAL TAB NAVIGATION
+   ============================================ */
+
+/* Direction-aware animations using CSS variables */
+::view-transition-old(root) {
+  animation: var(--exit-animation, slide-out-left) 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-new(root) {
+  animation: var(--enter-animation, slide-in-right) 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Forward navigation (swipe left = slide left) */
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Backward navigation (swipe right = slide right) */
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}

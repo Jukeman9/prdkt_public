@@ -1,0 +1,33 @@
+{
+  "name": "PRDKT - Social Prediction Markets",
+  "short_name": "PRDKT",
+  "description": "Predict the future. Win real money. The TikTok-style social prediction market for Gen Z.",
+  "start_url": "/feed",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0b",
+  "theme_color": "#25F4EE",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "social", "entertainment"],
+  "scope": "/",
+  "prefer_related_applications": false
+}
